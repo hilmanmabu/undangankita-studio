@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { CheckCircle2, Eye, Layers, Sparkles } from "lucide-react";
+import Link from "next/link";
+import { CheckCircle2, ExternalLink, Eye, Layers, Sparkles } from "lucide-react";
 import type { InvitationCategory } from "@/types/invitation";
 import { CATEGORY_LABELS, type TemplateMeta } from "@/templates/types";
 import { TEMPLATE_REGISTRY, getTemplatesByCategory } from "@/templates/registry";
@@ -206,18 +207,26 @@ export function TemplateGalleryView() {
                     <button
                       type="button"
                       onClick={() => setPreviewTemplate(tpl)}
-                      className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 text-sm font-semibold hover:bg-slate-50 cursor-pointer"
+                      className="flex-1 inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl border border-slate-300 text-slate-700 text-xs sm:text-sm font-semibold hover:bg-slate-50 cursor-pointer"
                     >
                       <Eye className="w-4 h-4" />
-                      <span>Pratinjau Model</span>
+                      <span>Pratinjau</span>
                     </button>
+                    <Link
+                      href={`/sample/${tpl.id}?to=Bapak+Budi`}
+                      target="_blank"
+                      className="flex-1 inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl border border-slate-300 text-slate-700 text-xs sm:text-sm font-semibold hover:bg-slate-50"
+                    >
+                      <ExternalLink className="w-4 h-4" />
+                      <span>Contoh Live</span>
+                    </Link>
                     <button
                       type="button"
                       onClick={() => handleUseTemplate(tpl.id)}
-                      className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 text-white text-sm font-semibold hover:bg-slate-800 cursor-pointer"
+                      className="flex-1 inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-slate-900 text-white text-xs sm:text-sm font-semibold hover:bg-slate-800 cursor-pointer"
                     >
                       <Sparkles className="w-4 h-4" />
-                      <span>Pakai Model Ini</span>
+                      <span>Pakai Model</span>
                     </button>
                   </div>
                 </div>
