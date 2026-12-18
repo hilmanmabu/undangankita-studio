@@ -35,13 +35,13 @@ export function PublicInvitationClient({
   };
 
   return (
-    <div className="min-h-screen bg-slate-100 flex justify-center">
-      <div className="w-full max-w-4xl bg-white shadow-xl min-h-screen">
-        {invitation.status === "draft" && (
-          <div className="bg-amber-50 border-b border-amber-200 px-4 py-2 text-center text-xs font-medium text-amber-800">
-            Mode Pratinjau Draf — Undangan ini belum dipublikasikan ke umum.
-          </div>
-        )}
+    <div className="min-h-screen w-full flex flex-col">
+      {invitation.status === "draft" && (
+        <div className="bg-amber-50 border-b border-amber-200 px-4 py-2 text-center text-xs font-medium text-amber-800">
+          Mode Pratinjau Draf — Undangan ini belum dipublikasikan ke umum.
+        </div>
+      )}
+      <div className="flex-1">
         <TemplateRenderer
           data={invitation}
           guestName={guestName}
@@ -49,7 +49,7 @@ export function PublicInvitationClient({
           onOpenEnvelope={() => setIsEnvelopeOpen(true)}
           rsvps={rsvps}
           onSubmitRsvp={handleSubmitRsvp}
-          previewMode="desktop"
+          previewMode="mobile"
         />
       </div>
     </div>
